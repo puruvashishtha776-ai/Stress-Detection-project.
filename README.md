@@ -172,6 +172,17 @@ Use the interactive API documentation to test the `/predict` endpoint.
 - Add visual analytics and prediction history.
 - Deploy the application online.
 
+
+## Application Screenshots
+
+### 1. MindTrack Homepage
+
+![MindTrack Homepage](screenshots/homepage.png)
+
+### 2. Stress Prediction Result
+
+![Stress Prediction Result](screenshots/prediction.png)
+
 ## Disclaimer
 
 MindTrack is an educational machine learning project. It does not diagnose stress, anxiety, or any other medical or psychological condition. Predictions should not be used as a substitute for professional advice.
