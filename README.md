@@ -89,17 +89,23 @@ Three classification algorithms were compared:
 - Decision Tree Classifier
 - Random Forest Classifier
 
-### Preliminary Model Results
+### Model Evaluation Results
 
-| Model | Test Accuracy |
+Three classification algorithms were compared using 5-fold group-aware cross-validation.
+
+| Model | Mean Cross-Validation Accuracy |
 |---|---:|
-| Logistic Regression | 23.81% |
-| Decision Tree | 19.05% |
-| Random Forest | 33.33% |
+| Logistic Regression | 33.68% |
+| Decision Tree | 32.50% |
+| Random Forest | 40.88% |
 
-Random Forest achieved the highest accuracy in the initial grouped train-test comparison.
+Random Forest was selected based on its highest mean cross-validation accuracy.
 
-**Evaluation limitation:** The test set contains only 21 records. The same test results were also used to select the saved model, so these figures are preliminary and should not be treated as an independent estimate of generalization performance.
+**Final test accuracy: 33.33% (7 correct predictions out of 21 test records).**
+
+Evaluation was performed using a grouped train-test split to prevent identical input combinations from appearing in both sets.
+
+**Limitations:** The dataset contains only 104 unique records, and the test set contains just 21 records. Therefore, these results are preliminary and do not establish reliable real-world predictive performance.
 
 ## How the Application Works
 
