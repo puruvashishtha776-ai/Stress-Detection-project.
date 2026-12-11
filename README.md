@@ -1,8 +1,29 @@
-# MindTrack – Student Stress Detection Using Machine Learning
 
-MindTrack is a machine learning-based web application that estimates student stress ratings using questionnaire responses related to sleep quality, headaches, academic performance, study load, and extracurricular activities.
+<div align="center">
 
-The application combines a Python machine learning model, a FastAPI backend, and a responsive HTML/CSS/JavaScript frontend to provide predictions through an interactive questionnaire.
+# 🧠 MindTrack
+
+### AI-Powered Student Stress Estimation
+
+An interactive machine learning web application that estimates student stress ratings using academic and lifestyle questionnaire responses.
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange)
+![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi)
+![Frontend](https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JS-E34F26)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+
+<br>
+
+<a href="#screenshots">View Screenshots</a> •
+<a href="#installation-and-setup">Installation</a> •
+<a href="#machine-learning-models">ML Models</a>
+
+</div>
+
+---
 
 > **Disclaimer:** This project is developed for educational purposes. Its predictions are experimental estimates, not medical diagnoses or professional mental health assessments.
 
