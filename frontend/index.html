@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindTrack | Student Stress Assessment</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f7fb;
+    color: #17243a;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8edf4;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+.logo span {
+    color: #17243a;
+}
+
+nav {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.tag {
+    display: inline-block;
+    background: #e8f0ff;
+    color: #2563eb;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #2563eb;
+}
+
+.hero p {
+    color: #64748b;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 760px;
+    margin: 0 auto 60px;
+    padding: 0 18px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e7edf5;
+    box-shadow: 0 8px 30px rgba(20,40,80,0.04);
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card-heading h2 {
+    font-size: 19px;
+}
+
+.card-heading p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.progress-info {
+    font-size: 12px;
+    color: #2563eb;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.progress-track {
+    height: 7px;
+    background: #e9eff7;
+    border-radius: 10px;
+    margin-bottom: 28px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: width 0.25s;
+}
+
+.question {
+    margin-bottom: 23px;
+}
+
+.question label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.question select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fbfcfe;
+    color: #334155;
+    outline: none;
+}
+
+.question select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #dbeafe;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.result-label {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#stressValue {
+    font-size: 38px;
+    margin: 12px 0;
+    color: #17243a;
+}
+
+#result p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+#error {
+    color: #dc2626;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 11px;
+    margin-top: 22px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding-top: 38px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+
+    nav {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Mind<span>Track.</span></div>
+    <nav>Student Wellness Assessment</nav>
+</header>
+
+<section class="hero">
+    <div class="tag">AI-POWERED ASSESSMENT</div>
+
+    <h1>Understand Your <span>Stress</span></h1>
+
+    <p>
+        Answer five questions about your daily student experience.
+        Our machine learning model will generate an estimated stress rating.
+    </p>
+</section>
+
+<main class="container">
+
+<div class="card">
+
+    <div class="card-heading">
+        <div>
+            <h2>Student Assessment</h2>
+            <p>Please answer all five questions.</p>
+        </div>
+
+        <div class="progress-info" id="progressText">
+            0 / 5 completed
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <form id="stressForm">
+
+        <div class="question">
+            <label for="sleep">01. How would you rate your sleep quality?</label>
+            <select id="sleep" required>
+                <option value="">Select your rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <label for="headaches">02. How many times a week do you suffer headaches?</label>
+            <select id="headaches" required>
+                <option value="">Select your rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <label for="academic">03. How would you rate your academic performance?</label>
+            <select id="academic" required>
+                <option value="">Select your rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <label for="study">04. How would you rate your study load?</label>
+            <select id="study" required>
+                <option value="">Select your rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+
+        <div class="question">
+            <label for="extra">05. How many times a week do you practice extracurricular activities?</label>
+            <select id="extra" required>
+                <option value="">Select your rating</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+        </div>
+
+        <button type="submit" id="predictBtn">
+            Generate My Assessment →
+        </button>
+
+    </form>
+
+    <div id="result">
+        <div class="result-label">YOUR MODEL PREDICTION</div>
+        <h2 id="stressValue"></h2>
+        <p>
+            This is an estimated questionnaire rating generated by a
+            machine learning model, not a medical diagnosis.
+        </p>
+    </div>
+
+    <p id="error"></p>
+
+    <p class="disclaimer">
+        For educational purposes only. This tool does not diagnose
+        or replace professional mental health advice.
+    </p>
+
+</div>
+</main>
+
+<footer>
+    MindTrack | Student Stress Detection Project
+</footer>
+
+<script>
+const form = document.getElementById("stressForm");
+const selects = document.querySelectorAll("select");
+
+function updateProgress() {
+    let completed = 0;
+
+    selects.forEach(select => {
+        if (select.value !== "") {
+            completed++;
+        }
+    });
+
+    document.getElementById("progressText").textContent =
+        completed + " / 5 completed";
+
+    document.getElementById("progressFill").style.width =
+        (completed / 5 * 100) + "%";
+}
+
+selects.forEach(select => {
+    select.addEventListener("change", updateProgress);
+});
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = document.getElementById("predictBtn");
+    const result = document.getElementById("result");
+    const error = document.getElementById("error");
+
+    result.style.display = "none";
+    error.textContent = "";
+
+    const data = {
+        sleep_quality: Number(document.getElementById("sleep").value),
+        headaches: Number(document.getElementById("headaches").value),
+        academic_performance: Number(document.getElementById("academic").value),
+        study_load: Number(document.getElementById("study").value),
+        extracurricular: Number(document.getElementById("extra").value)
+    };
+
+    button.disabled = true;
+    button.textContent = "Generating assessment...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/predict", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+            throw new Error("Prediction request failed.");
+        }
+
+        const output = await response.json();
+
+        document.getElementById("stressValue").textContent =
+            "Stress Rating: " + output.predicted_stress_level + " / 5";
+
+        result.style.display = "block";
+
+    } catch (err) {
+        error.textContent =
+            "Unable to connect. Please check whether the backend is running.";
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Generate My Assessment →";
+    }
+});
+</script>
+
+</body>
+</html>
